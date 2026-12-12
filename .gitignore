@@ -1,5 +1,6 @@
 .env
 github-app.pem
+/.claudetools/
 
 acceptance-test-harness
 *-model*

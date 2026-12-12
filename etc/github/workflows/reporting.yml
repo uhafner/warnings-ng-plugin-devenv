@@ -21,18 +21,14 @@ jobs:
           java-version: '21'
           check-latest: true
           cache: 'maven'
-      - name: Set up Maven
-        uses: stCarolas/setup-maven@v4.5
-        with:
-          maven-version: 3.9.16
       - name: Generate coverage with JaCoCo
-        run: mvn -V --color always -ntp clean verify --file pom.xml '-Dgpg.skip'
+        run: ./mvnw -V --color always -ntp clean verify --file pom.xml '-Dgpg.skip'
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v3.1.4
         with:
           token: ${{secrets.CODECOV_TOKEN}}
       - name: Mutation Coverage
-        run: mvn -V --color always -ntp org.pitest:pitest-maven:mutationCoverage
+        run: ./mvnw -V --color always -ntp org.pitest:pitest-maven:mutationCoverage
       - name: Autograding
         uses: uhafner/autograding-github-action@v2.1.0
         with:
